@@ -1,0 +1,6 @@
+interface:
+  display_name: "GitHub 优先开发 (v2.2.2-beta.5)"
+  short_description: "开发与排查前先核需求，检索 GitHub 并核实许可原文与安全，按需复用"
+  default_prompt: "用 $github-first 处理这项开发或排查任务，先单独读取技能正文，判断是否澄清，再核实可复用实现并验证交付。"
+policy:
+  allow_implicit_invocation: true
