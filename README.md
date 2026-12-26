@@ -1,5 +1,9 @@
 # github-first
 
+[![MIT License](https://img.shields.io/badge/license-MIT-238636)](LICENSE) [![Beta](https://img.shields.io/badge/release-beta-d97706)](https://github.com/hardct72-arch/github-first/releases/tag/v2.2.2-beta.5) ![Codex Skill](https://img.shields.io/badge/Codex-Skill-2563eb) ![Zero Script Dependencies](https://img.shields.io/badge/script_dependencies-0-0f766e)
+
+**[⬇ 下载公测包（v2.2.2-beta.5 · ZIP）](https://github.com/hardct72-arch/github-first/releases/download/v2.2.2-beta.5/github-first-v2.2.2-beta.5.zip)**
+
 **v2.2.2-beta.5 · 公测候选版 · MIT**　[English](#english) · [版本说明](CHANGELOG.md) · [测试用例](evals/cases.md)
 
 让编程智能体先检查项目里已有的实现，再决定是否去 GitHub 查找可复用的代码。找到合适的实现后，核对许可原文与安全风险、保留来源，并在安全边界内验证它是否满足原始需求。
