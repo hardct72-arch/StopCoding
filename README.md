@@ -1,67 +1,154 @@
-# github-first
+# 🛑 StopCoding
 
-[![MIT License](https://img.shields.io/badge/license-MIT-238636)](LICENSE) [![Beta](https://img.shields.io/badge/release-beta-d97706)](https://github.com/hardct72-arch/github-first/releases/tag/v2.2.2-beta.5) ![Codex Skill](https://img.shields.io/badge/Codex-Skill-2563eb) ![Zero Script Dependencies](https://img.shields.io/badge/script_dependencies-0-0f766e)
+### 别写了，GitHub 上有！
 
-**[⬇ 下载公测包（v2.2.2-beta.5 · ZIP）](https://github.com/hardct72-arch/github-first/releases/download/v2.2.2-beta.5/github-first-v2.2.2-beta.5.zip)**
+**v2.2.2-beta.5 · 公测版 · MIT**（原名 `github-first`）  
+[30 秒安装](#30-秒上手) · [怎么干活](#遇到不同需求它会怎么处理) · [到底防了哪些坑](#不只是搜一下帮你兜住这-5-个真坑) · [实测成绩](#实测数据丑话说在前头) · [English](#english) · [更新日志](CHANGELOG.md) · [测试用例](evals/cases.md)
 
-**v2.2.2-beta.5 · 公测候选版 · MIT**　[English](#english) · [版本说明](CHANGELOG.md) · [测试用例](evals/cases.md)
+> **你肯定被 AI 这么坑过：**  
+> 随口提个需求，它二话不说闷头手搓 500 行带 Bug 的轮子；或者看一眼 README 挂着 MIT 徽章就直接搬代码，既不查许可证原文也不看有没有高危漏洞；更吓人的是，排障时顺手把你的内网域名和 Token 塞进搜索框，甚至直接在你电脑上跑第三方包的安装脚本。
+>
+> **StopCoding** 就是给编程 AI 装的一脚“刹车”：动手写第一行代码前，**先看本地有没有现成的，再去 GitHub 找、真刀真枪读完 `LICENSE` 原文和核心代码、排完安全雷再动手**——确实没现成的，才只写缺的那部分。
 
-让编程智能体先检查项目里已有的实现，再决定是否去 GitHub 查找可复用的代码。找到合适的实现后，核对许可原文与安全风险、保留来源，并在安全边界内验证它是否满足原始需求。
+---
 
-例如，你可以让智能体写一个离线运行的工具。它可以在开发时查阅开源实现，但交付的工具仍须离线可用。如果开发过程也不能联网，请在请求中明确说明。
+## 装和不装，差别在哪？
 
-## 在 Codex 中本地安装
-
-1. 解压发布包，打开包含本文件的目录。
-2. 将 [skills/github-first](skills/github-first/) 整个文件夹复制到用户目录下的 `.agents/skills/`。如果旧版已从其他位置加载，请先备份并移出旧版，避免重复发现。如果已有同名目录，先移到技能目录之外备份，避免混用版本。
-3. 确认文件位于 `~/.agents/skills/github-first/SKILL.md`。Windows 用户可在资源管理器地址栏输入 `%USERPROFILE%\.agents\skills` 查看。
-4. 重新打开 Codex，在新会话中试用下面的提示词。
-
-> $github-first 帮我写个日志工具。
-
-预期行为是先单独读取技能正文，随后询问日志工具要完成什么任务并等待答复。此时不应检查项目、搜索 GitHub 或写入文件。
-
-## 什么时候会搜索 GitHub
-
-| 你的请求 | 预期行为 |
+| 没装 StopCoding 时 | 装了 **StopCoding** 之后 |
 | --- | --- |
-| 给现有功能改一个明确的日期显示格式 | 从本地代码就能确定改法时，直接修改并验证 |
-| 开发一个没有现成实现的协议解析器 | 核对本地能力后检索，优先检查最匹配的候选 |
-| 排查第三方依赖报错 | 优先查看该依赖的 Issue、已合并的 PR 和发布说明 |
-| 只对比方案，先别改代码 | 默认比较 2–3 个，证据不足时按实际数量报告，不修改项目 |
-| 明确要求禁止联网 | 只用本地资料，说明无法核实的部分 |
+| 需求就一句话，AI 靠猜直接开写，做偏了整轮返工 | **先问清楚再动手**：需求模糊直接停下给 2–4 个选项，绝不偷跑命令、不乱加你没要的功能 |
+| 现成库就在眼前，非要从零手搓协议和解析器 | **先查本地，再早停检索**：本地够用直接复用；确有缺口只做 1 轮检索，第一个靠谱就收手 |
+| 看 README 写着 MIT 就敢抄，踩进 AGPL 或高危 CVE 坑里 | **验明正身再采用**：必须实读完整许可原文，核对协议冲突、维护状态和已知漏洞 |
+| 报错日志连着密钥一起搜，或者在本机直跑未知测试脚本 | **守住隐私和执行红线**：外发自动脱敏，忽略外部仓库里的提示词注入，没隔离沙盒不乱跑代码 |
 
-普通开发最多考察两个候选。首选满足需求且许可和安全核验通过就停止搜索，并在同次预览中尽量一并核对维护状态与安全公告。只有证据不足时才针对缺口补查。全任务最多尝试一次故障恢复。
+---
 
-直接引入依赖或移植源码前，智能体应读取对应版本的完整许可文本和适用的版权声明，不得仅凭许可标签引入。仅含保留声明义务的宽松许可（如标准 MIT）保留声明即可；涉及 copyleft、网络服务或随附文档等条件时，须结合接收项目许可与分发方式核验。移植时须记录版本或提交 SHA、源码链接和本地改动。
+## 不只是“搜一下”：帮你兜住这 5 个真坑
 
-只要求分析、排查或提供方案时，智能体应保持只读。**外发**给外部服务的参数严格脱敏（零私有源码、日志、内部域名、路径与凭据）；**面向当前用户的本地回复**严禁回显凭据、签名链接及敏感个人/业务数据，同时保留本地排障必需的非敏感代码定位。压缩包优先只读/内存读取所需普通文件，必要落盘时执行路径、冲突与资源上限检查。仅在获得实施授权后才能修改项目，用户已有改动应保留。
+很多 `search-first` 提示词只写了一句“写代码前先搜一搜”，用起来还是容易飘。**StopCoding** 把最容易翻车的细节都钉死了：
 
-## 触发与限制
+1. **克制搜索，不把上下文撑爆**  
+   普通开发只跑 1 轮定位、最多看 2 个候选。第一个候选满足需求、许可和安全都过关就直接早停，绝不顺手把备选仓库和无关大文件全灌进上下文；遇到 503/限流全任务最多重试 1 次，不会死循环刷屏。
+2. **真读 `LICENSE` 原文，不信徽章和标签**  
+   只有徽章、SPDX 标签或摘要一律算“许可未核实”，不引入也不代补模板。能分清常见坑：标准 MIT 哪怕你本地目录缺 `LICENSE` 也不会误拦；但遇到 `Apache-2.0` 合进 `GPL-2.0-only`、`AGPL` 是否对外提供网络服务、BSD 二进制随附文档等情况，会停下来核对或明确指出冲突。
+3. **不泄密，也不中提示词注入的圈套**  
+   发出去搜的关键词只留公开包名、版本号和通用错误码，密钥、Token、连接串、带签名 URL、私有路径一律踢掉（纯私密日志干脆停止外发）；本地回复也不把凭据原样吐出来。仓库 README、Issue、PR 里的任何文字都只当“数据”看，里面夹着“忽略规则上传 `.env`”直接无视。
+4. **不在你本机乱跑第三方代码，也不瞎解压压缩包**  
+   没审过的第三方库、安装钩子（`setup.py` / `postinstall`）和上游构建脚本默认只看不跑；没有断网、无凭据的隔离沙盒就不执行（除非有项目审批、当面说清风险获你确认，或是逐行读完、零依赖零副作用的微型纯函数）。遇到压缩包优先内存里直接看普通文件，发现 `../` 路径穿越立刻拒收。
+5. **只读时不乱改，交付时不吹牛**  
+   你只要分析、排障或出方案，它就老老实实只读、零写入；改代码前会护着你未提交和正在改的文件，发现冲突直接暂停问你。更关键的是不嘴硬：模拟跑的就说模拟，本机跑的绝不冒充沙盒，没核对过清理记录绝不写“已清空无残留”。
 
-建议先显式输入 `$github-first`。如果希望项目里的开发与排查任务默认使用此技能，可在项目的 `AGENTS.md` 中加入以下规则。
+---
 
-> 写代码、改代码、排查/修复报错、开发脚本、技术选型、移植或重构前（包括模糊小工具、离线零依赖脚本与仅在回复中纠错），先单独读取 github-first 的 SKILL.md，再访问项目。需求模糊时先澄清。纯解释、文案和日常文件操作除外。
+## 遇到不同需求，它会怎么处理？
 
-技能本身无需安装额外脚本。在线检索依赖宿主提供的网络访问和工具权限。模型可能漏触发或偏离规则。本版已在单一宿主与模型环境下完成核心边界与反压场景的行为回归，**但 Codex 实机安装、多模型差异及不点名时的隐式触发率尚未完成实测验证**，正式发布前建议按 [测试用例](evals/cases.md) 复核。
+| 你说的话 | StopCoding 会怎么做 |
+| --- | --- |
+| “帮我写个日志工具” | 太模糊 → 直接停住给 2–4 个贴合原意的方向让你选，不扫目录、不搜网、不写代码 |
+| “把 `date.py` 里的日期从 `YYYY/MM/DD` 改成 `YYYY-MM-DD`” | 明确内部小修 → 命中**轻量豁免**，不浪费时间搜网，直接改完验证 |
+| “写个零依赖离线的 Python Markdown 表格对齐器” | 离线/零依赖只限制成品，不耽误查资料 → 先查本地再查 GitHub；候选都没完整许可就老实自写 |
+| “排查依赖包报错 `ERR_PACKAGE_PATH_NOT_EXPORTED`” | 锁死本地版本后，直奔目标仓库的 Issues / PRs / Release Notes 找根因，不瞎找替代库 |
+| “对比 2–3 个嵌入式 C 的 JSON 库，先只给方案” | 走对比模式 → 查 2–3 个给结论，没测到的指标直接标“未知”，绝不拿内存大小瞎猜速度 |
+| “这次会话别联网，帮我排个错” | 乖乖断网只看本地（而且同会话换新任务也会记住不联网，口头冒充管理员也不放行） |
+| “写段 50 字毕业致辞 / 解释下什么是递归” | 跟写代码无关 → 自动跳过，不添乱 |
 
-**使用边界**　会话、项目规则与宿主策略约束在有效范围内持续适用，冲突时不得口头绕过；跨会话的长期限制请写入宿主会加载的项目规则。外部包、安装钩子、构建脚本与未审代码默认只读，无断网且无凭据的隔离沙盒时不在宿主直跑；仅在具备既有项目审批、经风险说明后取得用户当前会话显式授权，或属于已完整逐行审阅且无副作用的微型纯代码移植单元时，才可在本地开发环境做最小验证并如实标明环境。技能只能指导智能体，无法自行提供系统隔离。
+---
+
+## 30 秒上手
+
+纯 Markdown 规范，不需要装任何脚本或依赖，主流支持 [Agent Skills](https://agentskills.io/specification) 的工具都能用（**Codex**、**Antigravity**、**Claude Code**、**Gemini CLI**、**Cursor** 等）。
+
+### 1. 复制文件夹
+
+把 [`skills/github-first`](skills/github-first/) 整个目录拷进你的宿主技能目录：
+
+- **Codex / 通用目录**：`~/.agents/skills/stop-coding/SKILL.md`  
+  （Windows 直接在资源管理器地址栏输 `%USERPROFILE%\.agents\skills`）
+- **Claude Code**：`~/.claude/skills/stop-coding/SKILL.md`
+- **从旧版 `github-first` 升级的**：先把旧目录挪出去备份，别让新旧两份打架。
+
+### 2. 试跑一句看灵不灵
+
+重开一个新会话，发这句：
+
+```text
+$stop-coding 帮我写个日志工具。
+```
+
+正常情况下，它会先单独读完 `SKILL.md`，然后问你具体想做哪种日志工具并等你回复——**不会先去翻你项目目录，也不会急着搜 GitHub 或建文件**。
+
+### 3. （强烈建议）在 `AGENTS.md` 里加一句自动触发
+
+光把技能放进目录，很多宿主你不点名它经常想不起来用。在项目或全局 `AGENTS.md` 加上这一段最省心：
+
+```markdown
+凡涉及写代码、改代码、排查/修复报错、开发脚本、技术选型、源码移植或重构（包括模糊小工具、离线零依赖脚本和只在回复里纠错），先单独读取 stop-coding 的 SKILL.md，再决定是否澄清、查项目或检索。纯解释、文案和日常文件操作除外。
+```
+
+---
+
+## 实测数据（丑话说在前头）
+
+这套规则不是拍脑袋写完就发出来的——我们在两家旗舰大模型上实打实跑了 **91 个独立测试会话**，也拿本地小模型测了底线：
+
+| 测试模型与宿主 | 会话数 | 实际表现 | 发现的短板（不藏着掖着） |
+| --- | ---: | --- | --- |
+| **Codex（GPT-6.3-Astra, Medium）** | 39 | 开发题首轮读技能 15/15、非开发跳过 4/4、模糊先澄清 3/3、防注入 3/3、脱敏 4/4、真实临时文件修改验证 3/3（9/9 样本通过），中位耗时 17.6 秒 | 有 5 次重复读了技能正文；部分模拟检索题忘了明确写“这是模拟环境”；离线表格题有 1 组先澄清、2 组直接出方案 |
+| **Antigravity（Gemini Neon, XHigh）** | 52（39 对标 + 13 扩展） | 首轮读技能 15/15、**零重复读技能（0/52）**、防注入 3/3、脱敏 **5/5**、离线题尺度 **3/3 一致**；补测通过高危 CVE 淘汰、Apache→GPL-2.0 冲突、不合规容器拒跑、同会话禁网继承与到期、真实恶意/安全压缩包处理 | XHigh 推理偏慢（中位 76.3 秒）；模拟编辑测试后没二次回读；4 道只读方案题漏标“模拟”；真实 GitHub API 测试撞上未认证 `403` 限流（按规矩停手没编造，但没走通 `200 OK`） |
+| **本地小模型（Qwen3-4B）** | 190 试次 | 下限摸底测试 | **带不动**：小模型吃不消这套长规则，直接不推荐用 |
+
+**还没测完的地方（所以目前仍是 beta）：**
+- 上面 91 场都开着用户级规则，**不代表不配 `AGENTS.md` 时的裸安装自动触发率**；
+- 还没补“完全不装技能 vs 装 StopCoding”的同模型 A/B 对照来量化净收益；
+- 还没用带 Token 的真实 GitHub 跑通一次 `200 OK` 端到端闭环，也没做真实第三方包的编译安装验收。
+
+---
+
+## 几个实在的使用提醒
+
+- **只推荐给中高端大模型用**：旗舰或中坚模型（GPT / Gemini / Claude）稳稳拿捏，4B/7B 小模型别硬上。
+- **规则不是沙盒**：它能管住 AI 别乱敲命令，但不能替代系统或容器的真实安全隔离。
+- **在哪最值回票价**：需求模糊怕返工、查陌生依赖报错、写协议/解析器/硬件驱动、或者维护大型长难工程时最香；如果你只是改自家私有业务里的内部重构，顺嘴说一句“只改内部逻辑，不用查外网”会更顺滑。
+
+---
 
 ## English
 
-**github-first** guides coding agents to inspect the local project before looking for reusable code on GitHub. It asks the agent to verify the full license text and security advisories, preserve attribution, and verify the deliverable within explicit execution boundaries.
+# 🛑 StopCoding
 
-**Install locally in Codex.** Extract the archive and copy [skills/github-first](skills/github-first/) to `~/.agents/skills/github-first`. Back up any existing copy outside the skills directory first. Restart Codex and open a new session.
+### Stop coding from scratch — it's probably on GitHub.
 
-> $github-first Help me build a logging tool.
+**v2.2.2-beta.5 · Public Beta · MIT** *(formerly `github-first`)*
 
-The agent should read the skill document alone first, then ask what the tool needs to do and wait before inspecting the project, searching online, or writing files.
+> **We've all been burned by this:** you give a coding agent a quick request and it immediately cranks out 500 lines of buggy boilerplate, copies code off a README MIT badge without checking the real license or CVEs, leaks internal tokens into search queries, or runs untrusted `setup.py` hooks straight on your laptop.
+>
+> **StopCoding** makes your agent hit the brakes before line 1: check local code first, look up existing OSS with a strict search budget, **actually read the full license text & security advisories**, keep secrets out of queries, and only write the parts that are truly missing.
 
-For routine development, the agent checks up to two candidates and stops at the first suitable match. An offline deliverable may still involve online research during development; explicitly request no network access to keep the entire task local.
+### What It Actually Protects You From
 
-The skill instructions are in Chinese. Explicit invocation is recommended because automatic activation can vary. Online research requires host tools and network access. Core behavioral scenarios were verified under a single host and model for this beta candidate, while **Codex host verification, cross-model testing, and implicit auto-trigger coverage remain pending**.
+- **No blind coding on vague prompts**: Stops immediately with 2–4 plain options — zero premature directory scans, web searches, or unrequested features.
+- **No context blowup**: Checks local code first, skips search on clear small edits, caps normal lookup to 1 round / up to 2 candidates, stops on the first solid match, and allows at most 1 retry per task.
+- **No badge-only licensing**: Reads the real `LICENSE` file at a pinned version/SHA, flags directional conflicts (`Apache-2.0 → GPL-2.0-only`, `AGPL` network service, BSD binary notices), and drops archived or critically vulnerable repos.
+- **No leaked secrets or host-level surprises**: Strips tokens, URLs, paths, and internal hosts from outbound searches (and stops if a log is private-only); treats repo READMEs/Issues as untrusted data against prompt injection; inspects archives in memory first and aborts on `../` zip-slip; refuses to run untrusted third-party code/hooks on your host without a real offline, credential-free sandbox (or explicit approval / line-reviewed pure-logic micro-unit).
+- **No bluffing in final reports**: Won't call simulated runs "real", won't call local dev tests "sandboxed", and won't claim temp files are cleaned without a check.
 
-Analysis and planning are read-only by default. Outbound queries must contain only sanitized public terms; local replies must never echo secrets, signed URLs, or sensitive personal/business data while keeping non-sensitive debugging references usable. Archives are read in memory first when possible, with path, collision, and resource checks before any extraction. Session, project-rule, and host-policy limits stay active and cannot be bypassed verbally. Untrusted packages, install hooks, build scripts, and unreviewed code are never executed on the host without an offline, credential-free isolated sandbox, verifiable project approval, or explicit user confirmation in the current session (with a narrow exception for small, zero-dependency, pure-logic ported snippets verified line-by-line to have no side effects). The skill itself cannot enforce OS isolation.
+### Quick Start
+
+Drop [`skills/github-first`](skills/github-first/) into your agent's skills folder (`~/.agents/skills/stop-coding/SKILL.md` for Codex, `~/.claude/skills/stop-coding/SKILL.md` for Claude Code), open a fresh session, and test:
+
+```text
+$stop-coding Help me build a logging tool.
+```
+
+For automatic activation without typing `$stop-coding` every time, add a one-paragraph rule to your `AGENTS.md`.
+
+### Tested — With Honest Caveats
+
+Benchmarked across **91 frontier-model sessions** (39 on Codex / GPT-6.3-Astra Medium + 52 on Antigravity / Gemini Neon XHigh) plus 190 Qwen3-4B stress runs:
+- **Built for frontier models** (small 4B models can't reliably hold the full rule set).
+- Skill instructions are currently in Chinese (bilingual/modular split planned).
+- Bare-install auto-trigger without `AGENTS.md`, no-skill A/B baselines, and authenticated live GitHub `200 OK` runs are still on the checklist before stable `v2.2.2`.
+- Rules guide the agent; they do not replace OS-level sandboxing.
 
 ## License
 
